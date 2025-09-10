@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks - Task Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo" id="dashboardLink">
+                <i class="fas fa-tasks"></i>
+                <h1>Task Manager</h1>
+            </div>
+            
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="tasks.html" class="nav-link active"><i class="fas fa-list"></i> Tasks</a></li>
+                    <li><a href="performance.html" class="nav-link"><i class="fas fa-chart-line"></i> Performance</a></li>
+                </ul>
+                
+                <div class="employees-dropdown">
+                    <div class="dropdown-header" id="employeesDropdown">
+                        <h3><i class="fas fa-users"></i> Employees</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-content" id="employeesList">
+                        <ul class="employee-list">
+                            <li><i class="fas fa-user"></i> Sarah Johnson</li>
+                            <li><i class="fas fa-user"></i> Michael Chen</li>
+                            <li><i class="fas fa-user"></i> Emily Williams</li>
+                            <li><i class="fas fa-user"></i> David Brown</li>
+                            <li><i class="fas fa-user"></i> Jessica Miller</li>
+                            <li><i class="fas fa-user"></i> Robert Garcia</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="page active" id="tasks">
+                    <div class="section-header">
+                        <h2>All Tasks</h2>
+                        <button class="btn" id="addTaskBtnTasks"><i class="fas fa-plus"></i> Add Task</button>
+                    </div>
+                    
+                    <div class="filter-bar">
+                        <div class="filter-item">
+                            <label>Status:</label>
+                            <select id="statusFilter">
+                                <option value="all">All</option>
+                                <option value="active">Active</option>
+                                <option value="completed">Completed</option>
+                                <option value="overdue">Overdue</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <label>Assigned To:</label>
+                            <select id="assigneeFilter">
+                                <option value="all">All</option>
+                                <option value="sarah">Sarah Johnson</option>
+                                <option value="michael">Michael Chen</option>
+                                <option value="emily">Emily Williams</option>
+                                <option value="david">David Brown</option>
+                            </select>
+                        </div>
+                        <div class="filter-item">
+                            <label>Search:</label>
+                            <input type="text" id="taskSearch" placeholder="Search tasks...">
+                        </div>
+                    </div>
+                    
+                    <div class="tasks-section">
+                        <table class="tasks-table">
+                            <thead>
+                                <tr>
+                                    <th>Task Name</th>
+                                    <th>Description</th>
+                                    <th>Deadline</th>
+                                    <th>Assigned To</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Website Redesign</td>
+                                    <td>Update company website with new branding</td>
+                                    <td>Jun 15, 2023</td>
+                                    <td>Sarah Johnson, Michael Chen</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>
+                                        <div class="task-actions">
+                                            <button title="Edit"><i class="fas fa-edit"></i></button>
+                                            <button title="Delete"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Q2 Report</td>
+                                    <td>Prepare quarterly financial report</td>
+                                    <td>May 30, 2023</td>
+                                    <td>John Doe, Emily Williams</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td>
+                                        <div class="task-actions">
+                                            <button title="Edit"><i class="fas fa-edit"></i></button>
+                                            <button title="Delete"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Client Proposal</td>
+                                    <td>Draft proposal for new client project</td>
+                                    <td>May 20, 2023</td>
+                                    <td>David Brown</td>
+                                    <td><span class="status-badge status-overdue">Overdue</span></td>
+                                    <td>
+                                        <div class="task-actions">
+                                            <button title="Edit"><i class="fas fa-edit"></i></button>
+                                            <button title="Delete"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Product Launch</td>
+                                    <td>Coordinate launch of new product line</td>
+                                    <td>Jul 10, 2023</td>
+                                    <td>Sarah Johnson, Robert Garcia</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>
+                                        <div class="task-actions">
+                                            <button title="Edit"><i class="fas fa-edit"></i></button>
+                                            <button title="Delete"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Team Training</td>
+                                    <td>Organize training session for new tools</td>
+                                    <td>Jun 30, 2023</td>
+                                    <td>Emily Williams, David Brown, Jessica Miller</td>
+                                    <td><span class="status-badge status-active">Active</span></td>
+                                    <td>
+                                        <div class="task-actions">
+                                            <button title="Edit"><i class="fas fa-edit"></i></button>
+                                            <button title="Delete"><i class="fas fa-trash"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Task</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="taskForm">
+                <div class="form-group">
+                    <label for="taskName">Task Name</label>
+                    <input type="text" id="taskName" class="form-control" placeholder="Enter task name" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskDescription">Description</label>
+                    <textarea id="taskDescription" class="form-control" placeholder="Enter task description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="taskDeadline">Deadline</label>
+                    <input type="date" id="taskDeadline" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="taskEmployees">Assign Employees</label>
+                    <select id="taskEmployees" class="form-control" multiple>
+                        <option value="1">Sarah Johnson</option>
+                        <option value="2">Michael Chen</option>
+                        <option value="3">Emily Williams</option>
+                        <option value="4">David Brown</option>
+                    </select>
+                    <small>Hold Ctrl/Cmd to select multiple employees</small>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
